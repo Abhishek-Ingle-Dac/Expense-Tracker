@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Expense Tracker</title>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>Expense Tracker</h1>
+      <p class="subtitle">Track income, expenses, and see your balance</p>
+    </header>
+
+    <main class="main-grid">
+      <!-- Form -->
+      <section class="card form-card">
+        <h2 id="form-title">Add Transaction</h2>
+        <form id="transaction-form" novalidate>
+          <div class="form-row">
+            <label for="date">Date</label>
+            <input id="date" type="date" required />
+            <span class="error" id="err-date"></span>
+          </div>
+
+          <div class="form-row">
+            <label for="description">Description</label>
+            <input id="description" type="text" placeholder="e.g., Salary, Grocery" required />
+            <span class="error" id="err-description"></span>
+          </div>
+
+          <div class="form-row">
+            <label for="category">Category</label>
+            <select id="category">
+              <option value="">-- Select category --</option>
+              <option>Salary</option>
+              <option>Food</option>
+              <option>Transport</option>
+              <option>Entertainment</option>
+              <option>Shopping</option>
+              <option>Health</option>
+              <option>Other</option>
+            </select>
+            <span class="error" id="err-category"></span>
+          </div>
+
+          <div class="form-row two-col">
+            <div>
+              <label for="amount">Amount</label>
+              <input id="amount" type="number" step="0.01" placeholder="0.00" required />
+              <span class="error" id="err-amount"></span>
+            </div>
+
+            <div>
+              <label>Type</label>
+              <div class="type-row">
+                <label class="radio">
+                  <input type="radio" name="type" value="income" checked /> Income
+                </label>
+                <label class="radio">
+                  <input type="radio" name="type" value="expense" /> Expense
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="submit-btn" class="btn primary">Add</button>
+            <button type="button" id="reset-btn" class="btn">Reset</button>
+          </div>
+        </form>
+
+        <div class="extras">
+          <button id="export-btn" class="btn">Export JSON</button>
+          <label for="import-file" class="btn">Import JSON
+            <input id="import-file" type="file" accept="application/json" hidden />
+          </label>
+          <button id="clear-btn" class="btn danger">Clear All</button>
+        </div>
+      </section>
+
+      <!-- Summary + Chart -->
+      <section class="card summary-card">
+        <h2>Summary</h2>
+        <div class="summary-grid">
+          <div class="summary-item">
+            <div class="label">Total Income</div>
+            <div class="value" id="total-income">₹0.00</div>
+          </div>
+          <div class="summary-item">
+            <div class="label">Total Expense</div>
+            <div class="value" id="total-expense">₹0.00</div>
+          </div>
+          <div class="summary-item">
+            <div class="label">Net Balance</div>
+            <div class="value" id="net-balance">₹0.00</div>
+          </div>
+        </div>
+
+        <div class="chart-wrap">
+          <canvas id="expense-chart" aria-label="Expense distribution chart"></canvas>
+        </div>
+
+        <div class="filter-row">
+          <select id="filter-category">
+            <option value="">All categories</option>
+            <option>Salary</option>
+            <option>Food</option>
+            <option>Transport</option>
+            <option>Entertainment</option>
+            <option>Shopping</option>
+            <option>Health</option>
+            <option>Other</option>
+          </select>
+
+          <select id="filter-type">
+            <option value="">All types</option>
+            <option value="income">Income</option>
+            <option value="expense">Expense</option>
+          </select>
+
+          <button id="apply-filter" class="btn">Apply</button>
+          <button id="clear-filter" class="btn">Clear</button>
+        </div>
+      </section>
+
+      <!-- Transactions list -->
+      <section class="card list-card">
+        <h2>Transactions</h2>
+        <div id="transactions-list" class="transactions-list">
+          <!-- Dynamically populated -->
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <small>Built with ❤️ • LocalStorage persistence • Export/Import</small>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
